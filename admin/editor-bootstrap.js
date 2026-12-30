@@ -8,7 +8,7 @@
     const scripts = kind === "projects"
         ? [...common, "project-highlights.js", "project-catalog.js", "project-management.js", "projects-firebase.js"]
         : [...common, "project-catalog.js", "blog-firebase.js"];
-    const assetVersion = "20261007-2";
+    const assetVersion = "20261230-2";
     let mounted = false;
     let mountedDrawers = [];
 

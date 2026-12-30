@@ -22,7 +22,7 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Local Firebase browser configuration (both site variants)
+# Local Firebase browser configuration
 firebase-config.js
 
 # Local agent tools and deployment outputs; retain the reproducible recipe/docs
@@ -33,8 +33,7 @@ firebase-config.js
 !/deploy/package-cloudbase.ps1
 !/deploy/build-package.mjs
 
-# Publish only the twelve approved existing media assets (the internship photo
-# and the two AI thumbnails were explicitly approved by the owner on 22 October 2026).
+# Publish only the approved media assets listed below.
 # Other media remains on this machine, including portraits, extra photos and APKs.
 /imgs/**
 !/imgs/Logo/
@@ -62,3 +61,15 @@ firebase-config.js
 !/imgs/Projects/EchoWorks/EchoWorks_HomePage.jpg
 !/imgs/Projects/EmpireAI-TeacherHub/
 !/imgs/Projects/EmpireAI-TeacherHub/empire-ai-teacher-hub.jpg
+!/imgs/Projects/GriddingFactors/
+!/imgs/Projects/GriddingFactors/combat_minimal_1920x1080.png
+!/imgs/Projects/PinDou/
+!/imgs/Projects/PinDou/pindou-banner.png
+!/imgs/Projects/StickAR/
+!/imgs/Projects/StickAR/stickar-webapp.png
+!/imgs/Projects/LabRats/
+!/imgs/Projects/LabRats/labstats-preview.png
+!/imgs/Projects/CourseCarry/
+!/imgs/Projects/CourseCarry/coursecarry-dashboard.png
+!/imgs/Projects/PastPortfolio/
+!/imgs/Projects/PastPortfolio/past-portfolio-preview.png

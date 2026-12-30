@@ -1,82 +1,162 @@
-// Shared real project records for rendering and editor selection. Keep data and order consistent.
+// Public display order is the catalog order. Preserve older record numbers and IDs.
 window.PortfolioProjectCatalog = [
     {
-        id: "politeload-course-download-utility",
-        number: "21",
-        category: "Python / Productivity",
-        title: "CourseCarry",
-        description: "A Python utility for archiving personal submissions and authorised course materials from POLITEMall/Brightspace.",
-        role: "Personal Python automation project",
-        tools: ["Python", "Browser Automation", "File Handling"],
-        tags: ["Web", "Python", "Automation", "Productivity"],
+        id: "echoworks-training-platform",
+        number: "03",
+        category: "Web / Interactive Training",
+        title: "EchoWorks",
+        description: "A browser-based workplace feedback training platform built for a Singapore Red Cross multidisciplinary capstone. It pairs Employee (CARE) and Manager (REAL) pulse surveys with visual-novel scenarios, MindAR physical card scanning, local-first progress syncing and an authorised analytics dashboard.",
+        role: "Web application development, Firebase Authentication and Firestore data sync, MindAR card scanning, technical integration and troubleshooting.",
+        credits: "Team capstone with Kai Ming (scenario content and scenario-system work) and Gracie (UI/visual design, physical card artwork and 3D character models); integrated into the responsive web app and AR experience by Liu GuangXuan.",
+        tools: ["HTML", "CSS", "JavaScript", "Firebase Auth", "Firestore", "MindAR", "Three.js", "GSAP"],
+        tags: ["Web", "Firebase", "MindAR", "Interactive Training"],
         featured: true,
-        caseStudyUrl: "projects.html#case-study-coursecarry",
-        link: "",
-        imageUrl: "",
+        link: "https://echoworks-e3b4d.web.app/",
+        liveUrl: "https://echoworks-e3b4d.web.app/",
+        githubUrl: "https://github.com/liuguangxuan1230/EchoWorks",
+        imageUrl: "imgs/Projects/EchoWorks/EchoWorks_HomePage.jpg",
+        caseStudyUrl: "projects.html#case-study-echoworks",
     },
     {
         id: "empire-ai-teacher-hub",
         number: "22",
         category: "Web / Education",
         title: "Empire AI Teacher Hub",
-        description: "A teacher hub with class scheduling and a browser-based Python workspace, built during the Empire AI teaching internship.",
-        tags: ["Web", "Education", "Empire AI"],
-        featured: false,
+        description: "An internal web workspace built during my Empire AI teaching internship to organise class schedules and run browser-based Python lessons. Designed for instructors to prepare classes, open worksheets and teach coding smoothly.",
+        role: "Design, development and ongoing iteration during the Empire AI teaching internship.",
+        tools: ["Web", "Python", "Education", "Vercel"],
+        tags: ["Web", "Python", "Education", "Vercel"],
+        featured: true,
         link: "https://empire-ai-teacher-hub.vercel.app/schedule",
+        liveUrl: "https://empire-ai-teacher-hub.vercel.app/schedule",
+        githubUrl: "",
         imageUrl: "imgs/Projects/EmpireAI-TeacherHub/empire-ai-teacher-hub.jpg",
+    },
+    {
+        id: "gridding-factors",
+        number: "23",
+        category: "Unity 6 / Game Development",
+        title: "Gridding Factors",
+        description: "A hand-drawn bingo deckbuilder built in Unity 6 for the Official Unity Game Jam 2026 around the theme \"Lucky Numbers.\" Marking number-rule cells on a 5x5 board triggers combat buffs and charges Ultimates across a five-encounter run.",
+        role: "Gameplay programmer, systems designer and producer — built the Bingo engine, card combat loop, shop system, UI, audio integration, WebGL builds and testing.",
+        credits: "Built with Ang Weiyi (Main Artist & Game Tinker: hand-drawn cards, frames, visual identity and game feel). Discloses temporary AI placeholder character/enemy art planned for hand-drawn replacement.",
+        tools: ["Unity 6", "C#", "URP 2D", "TextMeshPro", "WebGL"],
+        tags: ["Unity", "C#", "Game Dev", "Game Jam", "WebGL"],
+        featured: true,
+        link: "https://longmai2128.itch.io/gridding-factors",
+        liveUrl: "https://longmai2128.itch.io/gridding-factors",
+        githubUrl: "https://github.com/liuguangxuan1230/GriddingFactors",
+        imageUrl: "imgs/Projects/GriddingFactors/combat_minimal_1920x1080.png",
+    },
+    {
+        id: "pindou-3d-bead-studio",
+        number: "24",
+        category: "3D Web App / Creative Tech",
+        title: "PinDou",
+        description: "A playful, local-first 3D fuse-bead studio in the browser built with Next.js, TypeScript and Three.js. Users can paint on WebGL pegboards up to 48x48, collaborate in shared LAN co-op rooms, convert photos into bead patterns with LAB colour matching and export production briefs.",
+        role: "Solo product engineering, 3D WebGL editor, co-op room sync, image-to-bead conversion, pricing estimate engine and automated Playwright testing.",
+        tools: ["Next.js", "TypeScript", "Three.js", "WebGL", "Tailwind CSS", "Playwright"],
+        tags: ["Next.js", "TypeScript", "Three.js", "3D", "Web App"],
+        featured: true,
+        link: "https://github.com/liuguangxuan1230/pindou",
+        githubUrl: "https://github.com/liuguangxuan1230/pindou",
+        liveUrl: "",
+        imageUrl: "imgs/Projects/PinDou/pindou-banner.png",
+        initials: "PD",
     },
     {
         id: "stickar-ar-firebase",
         number: "01",
-        category: "Immersive / Web App",
+        category: "Unity AR / Web App",
         title: "StickAR",
-        description: "Unity application integrated with Firebase, featuring real-time CRUD data synchronization.",
-        tags: ["Unity", "Firebase", "JavaScript", "AR", "Web App"],
-        featured: true,
+        description: "A cross-platform AR sticky-note social platform pairing an Android Unity AR app with a real-time web companion dashboard. Users scan physical markers to unlock 3D virtual boards, post custom sticky notes and earn XP and tokens synced through Firebase.",
+        role: "Co-developer of the Unity AR application, Firebase Realtime Database/Auth integration and companion web dashboard.",
+        credits: "Built collaboratively by Liu GuangXuan and Ng Kiang Hwee.",
+        tools: ["Unity", "C#", "AR", "HTML", "JavaScript", "Tailwind CSS", "Firebase"],
+        tags: ["Unity", "AR", "Firebase", "JavaScript", "Web App"],
+        featured: false,
         link: "https://stickar-36faf.web.app/",
-        imageUrl: "",
+        liveUrl: "https://stickar-36faf.web.app/",
+        githubUrl: "https://github.com/liuguangxuan1230/StickAR",
+        imageUrl: "imgs/Projects/StickAR/stickar-webapp.png",
+        initials: "SA",
     },
     {
         id: "labrats-vr-learning-concept",
         number: "02",
-        category: "AR / Education",
-        title: "LabRats",
-        description: "Unity AR learning application designed to teach physics through interactive experiments.",
-        tags: ["Unity", "AR", "Firebase", "Game Design", "Education"],
-        featured: true,
-        link: "https://github.com/Jinghua2128/LabRats",
-        imageUrl: "",
+        category: "Unity VR / Data Dashboard",
+        title: "LabRats & LabStats",
+        description: "A VR science education experience built in Unity with the XR Interaction Toolkit, paired with LabStats, a real-time Firebase web dashboard for reviewing experiment results. Students test gravity and drop-height parameters in VR while attempts sync immediately to their web profile.",
+        role: "Main ITD coder and core game-flow programming; built Gravity Lab mechanics and scene setup, partial VFX, Firebase database architecture and documentation, and LabStats authentication and web UI.",
+        credits: "Developed by G2KM Studio: Keagan (Ng Kiang Hwee), Arai Mio Ashley and Gracie Arianne Peh. Companion dashboard repo: https://github.com/liuguangxuan1230/LabStats",
+        tools: ["Unity", "C#", "XR Interaction Toolkit", "HTML", "JavaScript", "Firebase"],
+        tags: ["Unity", "VR", "Firebase", "Education", "Web App"],
+        featured: false,
+        link: "https://labrats-ee791.firebaseapp.com/",
+        liveUrl: "https://labrats-ee791.firebaseapp.com/",
+        githubUrl: "https://github.com/liuguangxuan1230/LabRats",
+        imageUrl: "imgs/Projects/LabRats/labstats-preview.png",
+        initials: "LR",
     },
     {
-        id: "echoworks-training-platform",
-        number: "03",
-        category: "Web / Interactive Training",
-        title: "EchoWorks",
-        description: "Website revamp for a browser-based workplace feedback-learning platform.",
-        role: "Website development & full-site revamp",
-        credits: "UI and first scenario scene contributed by project teammates.",
-        tools: ["HTML", "CSS", "JavaScript", "Firebase"],
-        tags: ["Web", "Firebase", "AR", "Interactive Training"],
-        featured: true,
-        link: "https://echoworks-e3b4d.web.app/",
-        githubUrl: "https://github.com/Jinghua2128/EchoWorks",
-        liveUrl: "https://echoworks-e3b4d.web.app/",
-        imageUrl: "imgs/Projects/EchoWorks/EchoWorks_HomePage.jpg",
-        caseStudyUrl: "projects.html#case-study-echoworks",
+        id: "politeload-course-download-utility",
+        number: "21",
+        category: "Python / Productivity",
+        title: "CourseCarry",
+        description: "An experimental local-first Python utility (v0.6.3-alpha) for archiving personal assignment submissions from POLITEMall/Brightspace. Currently undergoing updates.",
+        role: "Personal Python automation project",
+        tools: ["Python", "PySide6", "Playwright", "SQLite"],
+        tags: ["Python", "Automation", "Productivity"],
+        featured: false,
+        link: "",
+        githubUrl: "https://github.com/liuguangxuan1230/CourseCarry",
+        imageUrl: "imgs/Projects/CourseCarry/coursecarry-dashboard.png",
+        initials: "CC",
+        caseStudyUrl: "projects.html#case-study-coursecarry",
+    },
+    {
+        id: "burnt-cones-website-revamp",
+        number: "18",
+        category: "Web Design",
+        title: "Burnt Cones Website Revamp",
+        description: "A five-page gelato and coffee website covering the brand story, flavours, outlets and contact details, built with responsive layouts and interactive sections.",
+        role: "Built the website; teammates created the logo, promotional graphics and project documentation.",
+        tools: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+        tags: ["HTML", "CSS", "JavaScript", "Responsive Design"],
+        featured: false,
+        link: "https://liuguangxuan1230.github.io/BurntConesRevamp/",
+        liveUrl: "https://liuguangxuan1230.github.io/BurntConesRevamp/",
+        githubUrl: "https://github.com/liuguangxuan1230/BurntConesRevamp",
+        imageUrl: "imgs/Projects/BurntConesRevamp/BurntConesRevamp_HomePage.jpg",
+    },
+    {
+        id: "carbon-creative-website",
+        number: "19",
+        category: "Web / UI",
+        title: "Carbon Creative Website",
+        description: "A multi-page creative studio website presenting services, sample work, studio background and contact pages with lightweight page transitions.",
+        tools: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
+        tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
+        featured: false,
+        link: "https://liuguangxuan1230.github.io/Carbon-Creative/",
+        liveUrl: "https://liuguangxuan1230.github.io/Carbon-Creative/",
+        githubUrl: "https://github.com/liuguangxuan1230/Carbon-Creative",
+        imageUrl: "imgs/Projects/CarbonCreative/CarbonCreative_HomePage.jpg",
     },
     {
         id: "personal-portfolio-website",
         number: "04",
         category: "Frontend / Portfolio",
         title: "Past Portfolio",
-        description: "An earlier portfolio website with projects, blog and background pages, animated navigation, and a carousel.",
+        description: "An earlier personal portfolio site featuring project, blog and background pages, animated navigation and a Swiper carousel.",
         tools: ["HTML", "CSS", "JavaScript", "jQuery", "Swiper"],
         tags: ["HTML", "CSS", "JavaScript", "jQuery", "Swiper"],
         featured: false,
-        link: "https://jinghua2128.github.io/NP-FED/",
-        githubUrl: "https://github.com/Jinghua2128/NP-FED",
-        liveUrl: "https://jinghua2128.github.io/NP-FED/",
-        imageUrl: "",
+        link: "https://liuguangxuan1230.github.io/NP-FED/",
+        liveUrl: "https://liuguangxuan1230.github.io/NP-FED/",
+        githubUrl: "https://github.com/liuguangxuan1230/NP-FED",
+        imageUrl: "imgs/Projects/PastPortfolio/past-portfolio-preview.png",
+        initials: "PP",
     },
     {
         id: "yl-clothes-tailor-website",
@@ -218,39 +298,8 @@ window.PortfolioProjectCatalog = [
         description: "Alternate portfolio website exploring bold typography, responsive editorial layouts, lightweight motion, and Firebase-connected project storytelling.",
         tags: ["HTML", "CSS", "JavaScript", "Firebase", "Interaction Design"],
         featured: false,
-        link: "editorial-portfolio/index.html",
+        link: "",
         imageUrl: "",
-    },
-    {
-        id: "burnt-cones-website-revamp",
-        number: "18",
-        category: "Web / UI",
-        title: "Burnt Cones Website Revamp",
-        description: "A five-page gelato and coffee website covering the brand, flavours, locations, and contact information.",
-        role: "All website work",
-        credits: "Logo, promotional materials, and documentation by teammates.",
-        tools: ["HTML", "CSS", "Tailwind CSS", "JavaScript"],
-        tags: ["Web", "UI", "Responsive Design", "Tailwind CSS"],
-        featured: false,
-        link: "https://jinghua2128.github.io/BurntConesRevamp/",
-        githubUrl: "https://github.com/Jinghua2128/BurntConesRevamp",
-        liveUrl: "https://jinghua2128.github.io/BurntConesRevamp/",
-        imageUrl: "imgs/Projects/BurntConesRevamp/BurntConesRevamp_HomePage.jpg",
-    },
-    {
-        id: "carbon-creative-website",
-        number: "19",
-        category: "Web / UI",
-        title: "Carbon Creative Website",
-        description: "A multi-page creative-studio website presenting services, work, studio information and contact routes, with lightweight page transitions.",
-        role: "",
-        tools: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
-        tags: ["Web", "UI", "Responsive Design", "Tailwind CSS"],
-        featured: false,
-        link: "https://jinghua2128.github.io/Carbon-Creative/",
-        githubUrl: "https://github.com/Jinghua2128/Carbon-Creative",
-        liveUrl: "https://jinghua2128.github.io/Carbon-Creative/",
-        imageUrl: "imgs/Projects/CarbonCreative/CarbonCreative_HomePage.jpg",
     },
 ];
 
@@ -266,16 +315,35 @@ window.PortfolioProjectPolicy = (() => {
         "editorial-portfolio-experience",
     ]);
     const catalog = new Map(window.PortfolioProjectCatalog.map((project) => [project.id, project]));
-    const archivedTitles = new Set(window.PortfolioProjectCatalog.filter((project) => archivedIds.has(project.id)).map((project) => normalize(project.title)));
-    const approvedIds = new Set(["personal-portfolio-website", "burnt-cones-website-revamp", "carbon-creative-website"]);
-    const approvedTitles = new Map([
-        ["personal portfolio", "personal-portfolio-website"], ["past portfolio", "personal-portfolio-website"],
-        ["burnt cones website revamp", "burnt-cones-website-revamp"], ["carbon creative website", "carbon-creative-website"],
+    // Both sites use the same copy, order and aliases, even for older Firestore IDs.
+    const titles = new Map(window.PortfolioProjectCatalog.map((project) => [normalize(project.title), project]));
+    const aliases = new Map([
+        ["echo works", "echoworks-training-platform"],
+        ["labrats", "labrats-vr-learning-concept"], ["lab rats", "labrats-vr-learning-concept"],
+        ["politeload", "politeload-course-download-utility"], ["course carry", "politeload-course-download-utility"],
+        ["teacher hub", "empire-ai-teacher-hub"], ["empireai", "empire-ai-teacher-hub"],
+        ["personal portfolio", "personal-portfolio-website"], ["tailor", "yl-clothes-tailor-website"],
     ]);
+    function profile(project) {
+        const title = normalize(project.title);
+        return catalog.get(project.id) || titles.get(title) || catalog.get(aliases.get(title));
+    }
+    function rank(project) {
+        const entry = profile(project);
+        return entry ? window.PortfolioProjectCatalog.indexOf(entry) : catalog.size;
+    }
+    function summary(project) {
+        const text = String(project.description || profile(project)?.description || "").replace(/\s+/g, " ").trim();
+        return text.match(/^.*?[.!?]["”]?(?=\s|$)/)?.[0] || text || "Creative media project focused on clear interaction and visual execution.";
+    }
+    const archivedTitles = new Set(window.PortfolioProjectCatalog.filter((project) => archivedIds.has(project.id)).map((project) => normalize(project.title)));
+    const approvedIds = new Set(["personal-portfolio-website", "burnt-cones-website-revamp", "carbon-creative-website", "echoworks-training-platform"]);
     const legacyDescriptions = new Set([
         "Responsive portfolio website built with modern web technologies and interactive animations.",
         "Responsive portfolio website built with JavaScript, Firebase, and interactive animations.",
         "Multi-page gelato and coffee website with flavour, location, and contact pages.",
+        "An earlier portfolio website with projects, blog and background pages, animated navigation, and a carousel.",
+        "Unity training platform for Singapore Red Cross workplace communication scenarios.",
     ]);
     function isListed(project) {
         if (!project || project.publicationState === "draft" || project.state === "draft") return false;
@@ -284,19 +352,19 @@ window.PortfolioProjectPolicy = (() => {
     }
     function prepare(project) {
         const result = { ...project };
-        const approvedId = approvedIds.has(project.id) ? project.id : approvedTitles.get(normalize(project.title));
-        const approved = catalog.get(approvedId);
-        const imageRecord = catalog.get(project.id) || approved || (normalize(project.title) === "echoworks" ? catalog.get("echoworks-training-platform") : null);
-        // Fill old blank previews without replacing an editor's custom image or cover.
-        if (!result.imageUrl && !result.coverImage && imageRecord?.imageUrl) result.imageUrl = imageRecord.imageUrl;
+        const approved = profile(project);
         if (!approved) return result;
+        // Fill old blank previews without replacing an editor's custom image or cover.
+        if (!result.imageUrl && !result.coverImage && approved.imageUrl) result.imageUrl = approved.imageUrl;
+        if (!approvedIds.has(approved.id)) return result;
         // Keep the document ID and custom fields; only the approved identity/links are authoritative.
         ["title", "link", "githubUrl", "liveUrl"].forEach((key) => { result[key] = approved[key]; });
-        const legacyCopy = !result.description || legacyDescriptions.has(result.description);
+        const legacyCopy = !result.description || legacyDescriptions.has(result.description)
+            || (approved.id === "echoworks-training-platform" && /^currently working on it[.!]?$/i.test(result.description.trim()));
         if (legacyCopy) result.description = approved.description;
-        if (!result.category) result.category = approved.category;
+        if (!result.category || legacyCopy) result.category = approved.category;
         if (!result.tools?.length || legacyCopy) result.tools = [...approved.tools];
-        if (!result.tags?.length || (legacyCopy && approvedId === "personal-portfolio-website")) result.tags = [...approved.tags];
+        if (!result.tags?.length || legacyCopy) result.tags = [...approved.tags];
         ["role", "credits"].forEach((key) => {
             if (!result[key] && approved[key]) result[key] = approved[key];
         });
@@ -304,10 +372,8 @@ window.PortfolioProjectPolicy = (() => {
     }
     function imageURL(value) {
         const path = String(value || "");
-        // Store shared media canonically; adjust only when rendering the nested side site.
         const local = path.replace(/^(?:\.\/|\.\.\/)?imgs\//, "imgs/");
-        if (!local.startsWith("imgs/")) return path;
-        return window.location.pathname.includes("/editorial-portfolio/") ? `../${local}` : local;
+        return local.startsWith("imgs/") ? local : path;
     }
-    return Object.freeze({ isListed, prepare, imageURL });
+    return Object.freeze({ isListed, prepare, imageURL, profile, rank, summary });
 })();

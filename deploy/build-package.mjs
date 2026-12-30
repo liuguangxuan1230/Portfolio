@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { runInNewContext } from "node:vm";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -32,14 +33,13 @@ function block(name) {
 
 const rootFiles = block("rootFiles");
 const assetFiles = block("assetFiles");
-const sideFiles = block("sideFiles").map((file) => `editorial-portfolio/${file}`);
 const adminFiles = block("adminFiles").map((file) => `admin/${file}`);
-const files = [...rootFiles, ...assetFiles, ...sideFiles, ...adminFiles];
+const files = [...rootFiles, ...assetFiles, ...adminFiles];
 
-if (files.length !== 53) fail(`expected 53 allowlisted files, found ${files.length}`);
+if (files.length !== 48) fail(`expected 48 allowlisted files, found ${files.length}`);
 if (new Set(files).size !== files.length) fail("duplicate entries in the deployment allowlist");
 
-const configRelPaths = ["firebase-config.js", "editorial-portfolio/firebase-config.js"];
+const configRelPaths = ["firebase-config.js"];
 const requiredEnv = [
   "FIREBASE_API_KEY",
   "FIREBASE_AUTH_DOMAIN",
@@ -105,6 +105,13 @@ for (const image of assetFiles) {
 
 if (!fs.existsSync(path.join(dist, "index.html"))) fail("dist/index.html missing");
 
+// The project reel resolves #project-<id> at runtime from the public catalog.
+const catalog = {};
+runInNewContext(fs.readFileSync(path.join(dist, "project-catalog.js"), "utf8"), { window: catalog });
+const projectAnchors = new Set(catalog.PortfolioProjectCatalog
+  .filter(catalog.PortfolioProjectPolicy.isListed)
+  .map(project => `project-${project.id}`));
+
 // Validate every local HTML reference and cross-page anchor inside dist.
 let documents = 0;
 let references = 0;
@@ -128,7 +135,8 @@ for (const rel of files.filter((file) => file.endsWith(".html"))) {
     const fragment = reference.split("#")[1];
     if (fragment && target.endsWith(".html")) {
       const destination = fs.readFileSync(path.join(dist, target), "utf8");
-      if (!destination.includes(`id="${fragment}"`)) fail(`missing anchor ${reference}`);
+      const projectLink = target === "projects.html" && projectAnchors.has(fragment);
+      if (!projectLink && !destination.includes(`id="${fragment}"`)) fail(`missing anchor ${reference}`);
       anchors += 1;
     }
   }

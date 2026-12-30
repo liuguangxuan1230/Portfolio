@@ -1,21 +1,25 @@
 # Portfolio handoff for Codex on macOS
 
-Prepared 22 September 2026 from `D:\Portfolio`. Repository: [Jinghua2128/Portfolio](https://github.com/Jinghua2128/Portfolio), branch `main`.
+The current repository is [liuguangxuan1230/Portfolio](https://github.com/liuguangxuan1230/Portfolio) on branch `main`.
 
-The current source and this guide were pushed in commit `093dd0616a374611dee0649834afe34b0d0f39f0` and independently verified against GitHub's `main`. A subsequent documentation checkpoint records that result; fetch the latest `main`, including that checkpoint. No GitHub Release or hosting deployment was performed.
+## Current setup — 30 December 2026
 
-## Immediate objective
+Use [README.md](README.md) for the current build, [PROJECT_MAP.md](PROJECT_MAP.md) for file locations and [WORK-RECOMMENDATIONS.md](WORK-RECOMMENDATIONS.md) for the ten approved public projects. The catalog retains 23 records. The release list has 54 files including 13 media files. Run `npm run build` to check the package locally. Pushing to `main` triggers a Cloudflare Worker deployment. Firebase hosts the project data, and `firebase.json` declares Firestore rules only.
+
+## Original transfer — 22 September 2026
+
+This guide originated in `D:\Portfolio`. The Windows source and guide were pushed in commit `093dd0616a374611dee0649834afe34b0d0f39f0` and independently verified against GitHub's `main`. No GitHub Release or hosting deployment was performed during that transfer.
 
 The user requested a complete transfer to another Codex on their Mac and a GitHub push before any further implementation. This stage packages the existing source and project knowledge for continuation. No new feature, redesign, hosting deployment or production Firebase operation is part of the transfer.
 
-Read this guide, `AGENTS.md`, then **all of `HANDOFF.md`** before starting. The top checkpoint is current; lower checkpoints are historical, including old stop/resume instructions, process IDs, package names and approval requests. The latest user instruction always takes precedence. Keep `HANDOFF.md` current after each meaningful verified stage and before switching tasks or approaching a usage/context limit.
+Read `AGENTS.md`, all of `HANDOFF.md`, `PROJECT_MAP.md`, `DECISIONS.md` and `FAILURE_LOG.md` before starting. Follow the newest user instruction and the latest dated checkpoint. Keep `HANDOFF.md` current at each verified stage.
 
 ## Fetch and start on your Mac
 
 For a new checkout:
 
 ```sh
-git clone https://github.com/Jinghua2128/Portfolio.git
+git clone https://github.com/liuguangxuan1230/Portfolio.git
 cd Portfolio
 git status --short --branch
 git log -3 --oneline
@@ -23,7 +27,7 @@ git log -3 --oneline
 
 For an existing checkout, inspect its working tree first, fetch `origin`, and only fast-forward a clean local `main`. Do not reset or overwrite local changes; reconcile any divergence deliberately. Do not assume an old Mac checkout already contains the transferred work.
 
-Requirements: Git to fetch, a modern browser, and a local static HTTP server. Python 3 is one option if already installed. Node.js is needed for the syntax-check commands below, but there is no application build step. Do not assume Git, Python, Node or PowerShell is installed on a fresh Mac; inspect versions first. `package.json` only declares Firebase `^12.15.0`; it has no scripts. Running `npm install` does not configure or start this site, and the deployed pages actually use Firebase **8.10.1 CDN scripts**.
+Use Git, a modern browser and a local static HTTP server such as Python 3. Use Node.js for syntax checks and the release build. The browser loads Firebase 8.10.1 from the CDN independently of the `firebase` dependency in `package.json`.
 
 ### Restore the ignored Firebase browser configuration
 
@@ -51,9 +55,11 @@ Start the server from the repository root in a dedicated terminal:
 python3 -m http.server 8765 --bind 127.0.0.1
 ```
 
-Visit `http://127.0.0.1:8765/`, `/projects.html`, `/blog.html`, `/immersion.html`, and `/editorial-portfolio/`. Use HTTP, not `file://`. Internet access is needed for external Firebase scripts/data, fonts and opt-in Sketchfab models. A local preview configured with the real Firebase project can contact production; do not sign in, save, upload or delete as part of an unapproved smoke test.
+Visit `http://127.0.0.1:8765/`, `/projects.html`, `/blog.html`, `/immersion.html` and `/editorial-portfolio/`. The old gallery route now links to ArtStation and Sketchfab. A local preview configured with the real Firebase project can contact production. Keep checks read-only unless live changes are approved.
 
-## Project description and architecture
+## Historical project description and architecture — September 2026
+
+The following sections through “First continuation task and unresolved work” record the September transfer. Their counts, gallery, approvals, hosting instructions and verification results describe that snapshot. Use the current setup above for new work.
 
 This is Liu GuangXuan's personal portfolio for internship/job applications in immersive media, games, interactive development, UI/UX, motion graphics, 3D design and multimedia production. Present real student work professionally without inventing clients, credentials, metrics or completion claims. Avoid labeling public project cards ASGs, CAs, assignments or coursework; describe what was made and the tools used.
 
@@ -158,4 +164,4 @@ The transferred current tree omits the old portrait, but the original commit alr
 
 ## Copy this prompt into the new Codex task
 
-> Continue my existing Portfolio project from https://github.com/Jinghua2128/Portfolio on branch main. Clone it if necessary, or safely fetch/update my existing checkout without overwriting local changes. Read MAC-HANDOFF.md, AGENTS.md and the entire HANDOFF.md before doing work; the newest checkpoint supersedes historical sections. First inspect the current tree and Mac tooling, restore/check the two ignored Firebase browser configs using the documented instructions, and start a local preview with read-only desktop/mobile checks. Preserve the established main dark grid design, the separate editorial site, real content, approved assets, Firebase data shapes and user edits. Do not add assets/projects, deploy hosting/rules, enable billing, seed/delete records or perform live uploads/saves unless I authorize that next task. Clearly distinguish historical Windows/local-double evidence from fresh Mac or live verification. Update README for behavioral changes and HANDOFF.md after verified stages. Once the transfer is verified, summarize the current state and ask what I want to work on next if I have not supplied an objective.
+> Continue my existing Portfolio project from https://github.com/liuguangxuan1230/Portfolio on branch main. Clone it if necessary, or safely fetch/update my existing checkout without overwriting local changes. Read MAC-HANDOFF.md, AGENTS.md and the entire HANDOFF.md before doing work. The newest checkpoint supersedes historical sections. First inspect the current tree and Mac tooling, restore/check the two ignored Firebase browser configs using the documented instructions, and start a local preview with read-only desktop/mobile checks. Preserve the established main dark grid design, the separate editorial site, real content, approved assets, Firebase data shapes and user edits. Do not add assets/projects, deploy hosting/rules, enable billing, seed/delete records or perform live uploads/saves unless I authorize that next task. Clearly distinguish historical Windows/local-double evidence from fresh Mac or live verification. Update README for behavioral changes and HANDOFF.md after verified stages. Once the transfer is verified, summarize the current state and ask what I want to work on next if I have not supplied an objective.

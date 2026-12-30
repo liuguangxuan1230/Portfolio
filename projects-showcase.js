@@ -193,7 +193,10 @@
         const raw = decodeURIComponent(location.hash || "").replace(/^#/, "");
         if (!raw) return "";
         const key = raw.replace(/^(case-study|project)-/, "");
-        return key === "politeload" ? "coursecarry" : key;
+        if (key === "politeload") return "coursecarry";
+        if (key === "labrats") return "labrats-labstats";
+        if (key === "EchoWorks") return "echoworks";
+        return key;
     };
 
     const selectFromHash = () => {

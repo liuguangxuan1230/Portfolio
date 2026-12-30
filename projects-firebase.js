@@ -1,36 +1,4 @@
 const defaultProjects = window.PortfolioProjectCatalog;
-const projectCopyProfiles = [
-    {
-        terms: ["stickar"],
-        title: "StickAR",
-        description: "Unity and Firebase app with real-time CRUD data synchronization.",
-    },
-    {
-        terms: ["labrats", "lab rats"],
-        title: "LabRats",
-        description: "Unity AR learning app for physics experiments and interactive feedback.",
-    },
-    {
-        terms: ["echoworks", "echo works"],
-        title: "EchoWorks",
-        description: "Website revamp for a browser-based workplace feedback-learning platform.",
-    },
-    {
-        terms: ["politeload", "course carry", "coursecarry"],
-        title: "CourseCarry",
-        description: "A Python utility for archiving personal submissions and authorised course materials from POLITEMall/Brightspace.",
-    },
-    {
-        terms: ["empire ai teacher hub", "teacher hub", "empireai"],
-        title: "Empire AI Teacher Hub",
-        description: "A teacher hub with class scheduling and a browser-based Python workspace, built during the Empire AI teaching internship.",
-    },
-    {
-        terms: ["yl clothes", "tailor"],
-        title: "YL Clothes",
-        description: "Tailor shop website focused on service showcases and customer engagement.",
-    },
-];
 const projectAuthForm = document.querySelector("#project-auth-form");
 const projectAuthName = document.querySelector("#project-auth-name");
 const projectAuthEmail = document.querySelector("#project-auth-email");
@@ -113,14 +81,10 @@ function mergeProjects(firebaseProjects = []) {
         }
 
         const existing = projectMap.get(project.id) || {};
-        // Correct only the known old built-in attribution; never overwrite custom edited copy.
-        const legacyEchoCopy = project.id === "echoworks-training-platform" && project.description === "Unity training platform for Singapore Red Cross workplace communication scenarios.";
-        const approvedEchoFields = legacyEchoCopy ? Object.fromEntries(["description", "category", "role", "credits", "tools", "tags", "link", "githubUrl", "liveUrl"].map((key) => [key, existing[key]])) : {};
         projectMap.set(project.id, PortfolioProjectPolicy.prepare({
             ...existing,
             ...project,
             imageUrl: project.imageUrl || project.coverImage || existing.imageUrl || existing.coverImage || "",
-            ...approvedEchoFields,
             source: "firebase",
             sortOrder: project.sortOrder || Number(project.number) || 100 + index,
         }));
@@ -144,7 +108,7 @@ function dedupeProjects(projects) {
 }
 
 function getProjectDedupeKey(project) {
-    const profile = getProjectCopyProfile(project);
+    const profile = PortfolioProjectPolicy.profile(project);
     return slugify(profile?.title || project.title || project.id || "project");
 }
 const projectFilterTerms = {
@@ -190,30 +154,13 @@ function updateProjectCount(count, total) {
 }
 
 function projectDisplayRank(project) {
-    if (project.id === "empire-ai-teacher-hub" || getProjectDedupeKey(project) === "empire-ai-teacher-hub") return -1;
-    if (getProjectDedupeKey(project) === "echoworks") return 0;
-    if (getProjectDedupeKey(project) === "coursecarry" || project.id === "politeload-course-download-utility") return 1;
-    return 2;
+    return PortfolioProjectPolicy.rank(project);
 }
 
 function enrichProjectForDisplay(project) {
-    const key = getProjectDedupeKey(project);
-    if (key === "coursecarry") {
-        return { ...project, caseStudyUrl: "projects.html#case-study-coursecarry" };
-    }
-    if (key !== "echoworks") return project;
-    const approved = defaultProjects.find((item) => item.id === "echoworks-training-platform");
-    if (!approved) return project;
-    const vagueDescription = /^currently working on it[.!]?$/i.test(String(project.description || "").trim());
-    return {
-        ...project,
-        description: vagueDescription ? approved.description : project.description,
-        role: project.role || approved.role,
-        tools: PortfolioEditor.list(project.tools).length ? project.tools : approved.tools,
-        imageUrl: project.imageUrl || project.coverImage || approved.imageUrl,
-        caseStudyUrl: project.caseStudyUrl || approved.caseStudyUrl,
-        featured: true,
-    };
+    const profile = PortfolioProjectPolicy.profile(project);
+    if (!profile?.caseStudyUrl) return project;
+    return { ...project, caseStudyUrl: profile.caseStudyUrl };
 }
 
 // On arrival from Home, async project cards can move the case-study anchor.
@@ -581,7 +528,7 @@ function openProjectDetails(project) {
             <p>${escapeHtml(body)}</p>
             <dl class="project-facts">${[["Role", project.role], ["Tools", PortfolioEditor.list(project.tools).join(", ")], ["Date", project.date], ["Status", project.status], ["Outcome", project.outcome], ["Credits", project.credits]].filter(([, value]) => value).map(([label, value]) => `<dt>${label}</dt><dd>${escapeHtml(value)}</dd>`).join("")}</dl>
             ${tags.length ? `<div class="tag-list detail-tags">${renderTags(tags)}</div>` : ""}
-            <div class="post-actions">${[["Case Study", project.caseStudyUrl], ["Open Project", project.link], ["GitHub", project.githubUrl], ["Live site", project.liveUrl], ["Portfolio", project.portfolioUrl], ["Model", project.modelUrl]].filter(([, url]) => PortfolioEditor.safeURL(url)).map(([label, url]) => `<a class="btn btn-secondary drawer-link" href="${escapeHtml(url)}"${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`).join("")}</div>
+            <div class="post-actions">${[["Case Study", project.caseStudyUrl], ["Open Project", project.link], ["GitHub", project.githubUrl !== project.link && project.githubUrl], ["Live site", project.liveUrl !== project.link && project.liveUrl], ["Portfolio", project.portfolioUrl], ["Model", project.modelUrl]].filter(([, url]) => PortfolioEditor.safeURL(url)).map(([label, url]) => `<a class="btn btn-secondary drawer-link" href="${escapeHtml(url)}"${/^https?:/i.test(url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>${label}</a>`).join("")}</div>
         </article>
     `;
     PortfolioUI.openDrawer("project-detail-drawer");
@@ -617,36 +564,20 @@ function renderProjectPreview(project, className = "card-thumb") {
     </div>`;
 }
 
-function getProjectCopyProfile(project) {
-    const text = `${project?.id || ""} ${project?.title || ""}`.toLowerCase();
-    return projectCopyProfiles.find((profile) => profile.terms.some((term) => text.includes(term)));
-}
-
 function getProjectDisplayTitle(project) {
-    const profile = getProjectCopyProfile(project);
-    if (project.id === "politeload-course-download-utility" || getProjectDedupeKey(project) === "coursecarry") {
-        return "CourseCarry";
+    const profile = PortfolioProjectPolicy.profile(project);
+    if (profile?.id === "politeload-course-download-utility" || profile?.id === "labrats-vr-learning-concept") {
+        return profile.title;
     }
-    return String(project.source === "firebase" ? project.title || profile?.title || "Untitled Project" : profile?.title || project.title || "Untitled Project").trim();
+    return String(project.title || profile?.title || "Untitled Project").trim();
 }
 
 function getProjectCardDescription(project) {
-    const profile = getProjectCopyProfile(project);
-    return trimProjectSentence(project.source === "firebase" ? project.description || "" : portfolioCopy(profile?.description || project.description || ""));
-}
-
-function trimProjectSentence(value) {
-    const cleaned = String(value || "").replace(/\s+/g, " ").trim();
-    if (!cleaned) {
-        return "Creative media project focused on clear interaction and visual execution.";
-    }
-
-    const firstSentence = cleaned.match(/^.*?[.!?](?=\s|$)/)?.[0] || cleaned;
-    // Let the card's CSS line clamp handle layout without cutting a word in half.
-    return firstSentence;
+    return PortfolioProjectPolicy.summary(project);
 }
 
 function getProjectInitials(project) {
+    if (project.initials) return project.initials;
     if (project.id === "empire-ai-teacher-hub") return "TH";
     const words = getProjectDisplayTitle(project).match(/[A-Za-z0-9]+/g) || [];
     if (!words.length) {

@@ -1,8 +1,16 @@
 # Handoff
 
-Last updated: 2026-10-24
+Last updated: 2026-12-30
 
-## Active checkpoint — 22–24 October verified work (deployment, blog images, content removal)
+## Current checkpoint — 30 December 2026
+
+- Implemented the approved hub P0–P2 content plan on `main` at base `2980a7e`, added real visuals for all 5 remaining projects (`PinDou`, `StickAR`, `LabRats & LabStats`, `CourseCarry`, `Past Portfolio`), and deleted the secondary `editorial-portfolio/` directory per owner request.
+- All 10 public projects now have real images (zero letter monograms left): `EchoWorks`, `Empire AI Teacher Hub`, `Gridding Factors`, `PinDou` (`pindou-banner.png`), `StickAR` (`stickar-webapp.png`), `LabRats & LabStats` (`labstats-preview.png`), `CourseCarry` (`coursecarry-dashboard.png`, fake data), `Burnt Cones Website Revamp`, `Carbon Creative Website`, and `Past Portfolio` (`past-portfolio-preview.png`).
+- Removed `editorial-portfolio/` and all build/config/doc references (`deploy/build-package.mjs`, `deploy/package-cloudbase.ps1`, `project-catalog.js`, `firebase-config.example.js`, `.gitignore`, `README.md`, `PROJECT_MAP.md`). Bumped asset cache version to `20261230-2`. Unrelated untracked `.claude/`, `review/`, and `skills-lock.json` remain untouched.
+- Verification PASS: `node --check project-catalog.js`, `git diff --check`, `npm run build` (`PASS: 48 files -> dist/`, 9 HTML documents, 151 local references, 8 cross-page anchors), and browser verification at `http://127.0.0.1:8768/index.html` and `http://127.0.0.1:8768/projects.html` confirming all 4 Home Featured cards and all 10 Projects cards display loaded images with 0 monograms, 0 broken images, and 0 console errors.
+- Next: await owner approval to commit and push `main` to `liuguangxuan1230/Portfolio` (auto-deploys to `https://www.portfolio.liuguangxuan.com/`), verify live production, stop the temporary preview server on port 8768, and sync `longmai-ai-hub`. No live writes or Portfolio deployment yet.
+
+## Historical checkpoint — 22–24 October verified work (deployment, blog images, content removal)
 
 - **Request / scope:** continue the existing dirty checkout, read AGENTS/MAC-HANDOFF/the whole HANDOFF/PROJECT_MAP/DECISIONS/FAILURE_LOG/README/deploy README, reconcile docs with the real tree, verify the preview before editing, then give the owner a state summary and a prioritized small next step. **No application code, assets, Firebase data/rules, billing, packaging or Git state was changed in this pass**; only this record (and FAILURE_LOG/PROJECT_MAP notes) was updated. No deployment or push.
 - **Tree reconciled:** branch `main`, HEAD `54355ea`, 27 modified tracked files, untracked `DECISIONS.md`, `FAILURE_LOG.md`, `PROJECT_MAP.md`, `admin/`, `firebase-fallback.js`, `firestore.rules`, `blog-page.css`, `blog-page.js`. No tracked asset additions/deletions. Both ignored browser configs exist, are byte-identical and still Git-ignored; contents were not copied anywhere. `package.json` still only declares the unused Firebase `^12.15.0`; runtime pages load Firebase 8.10.1 CDN. `firebase.json` remains rules-only.

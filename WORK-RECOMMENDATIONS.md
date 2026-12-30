@@ -1,12 +1,29 @@
-# Public work review — updated 10 September 2026
+# Public work review
 
-## Current approved curation
+## Approved project order — 30 December 2026
+
+1. [EchoWorks](https://github.com/liuguangxuan1230/EchoWorks) — web and AR training for workplace communication. Use the [Firebase demo](https://echoworks-e3b4d.web.app/) for the catalog and the existing Firestore record.
+2. Empire AI Teacher Hub — internal teaching tools. Use the public Python workspace screenshot to keep student and schedule data private.
+3. [Gridding Factors](https://github.com/liuguangxuan1230/GriddingFactors) — Unity 6 bingo deckbuilder. Use the [itch.io game](https://longmai2128.itch.io/gridding-factors) and the original `combat_minimal_1920x1080.png` screenshot.
+4. [PinDou](https://github.com/liuguangxuan1230/pindou) — browser-based 3D fuse-bead studio. Link to the repository.
+5. [StickAR](https://github.com/liuguangxuan1230/StickAR) — mobile AR sticky notes and a web dashboard.
+6. [LabRats](https://github.com/liuguangxuan1230/LabRats) & [LabStats](https://github.com/liuguangxuan1230/LabStats) — one VR science project with a [companion results dashboard](https://labrats-ee791.firebaseapp.com/).
+7. [CourseCarry](https://github.com/liuguangxuan1230/CourseCarry) — experimental Python utility. Keep the listing brief and off both homepages.
+8. [Burnt Cones Website Revamp](https://liuguangxuan1230.github.io/BurntConesRevamp/)
+9. [Carbon Creative Website](https://liuguangxuan1230.github.io/Carbon-Creative/)
+10. [Past Portfolio](https://liuguangxuan1230.github.io/NP-FED/)
+
+Home and About feature the first four projects. The editorial homepage features EchoWorks, Gridding Factors and PinDou. Use initials for PinDou, StickAR, LabRats & LabStats, CourseCarry and Past Portfolio.
+
+## Historical curation — 10 September 2026
+
+The remaining notes record earlier decisions. Links now point to the transferred repositories and demos under `liuguangxuan1230`. The checks below describe the original September sites.
 
 This section supersedes older recommendations below. The user supplied repository/demo links for Burnt Cones, Carbon Creative and NP-FED, requested a shorter public list, and asked to keep all Firebase records. No production records were written or deleted.
 
-- **Past Portfolio:** existing `personal-portfolio-website` ID retained, renamed and linked to [NP-FED source](https://github.com/Jinghua2128/NP-FED) and [demo](https://jinghua2128.github.io/NP-FED/). HTML/CSS/JavaScript, jQuery, Swiper; earlier portfolio with projects, blog/background content, navigation and carousel. Do not claim its demo login/contact form is production-ready.
-- **Carbon Creative Website:** separate `carbon-creative-website` entry, with [source](https://github.com/Jinghua2128/Carbon-Creative) and [demo](https://jinghua2128.github.io/Carbon-Creative/). Multi-page studio website built with HTML/CSS/JavaScript and Tailwind CSS. Individual role is not confirmed; left blank. Do not reuse the demo's unverified agency/client/success metrics. The old branding campaign record is retained but hidden.
-- **Burnt Cones Website Revamp:** keep/update the existing record with its [source](https://github.com/Jinghua2128/BurntConesRevamp) and [demo](https://jinghua2128.github.io/BurntConesRevamp/). Five-page gelato/coffee website; user-confirmed contribution/teammate credits retained. It also appeared at the end of the pasted removal list; the disclosed interpretation is keep/update it, since explicit updated links were supplied.
+- **Past Portfolio:** existing `personal-portfolio-website` ID retained, renamed and linked to [NP-FED source](https://github.com/liuguangxuan1230/NP-FED) and [demo](https://liuguangxuan1230.github.io/NP-FED/). HTML/CSS/JavaScript, jQuery, Swiper; earlier portfolio with projects, blog/background content, navigation and carousel. Do not claim its demo login/contact form is production-ready.
+- **Carbon Creative Website:** separate `carbon-creative-website` entry, with [source](https://github.com/liuguangxuan1230/Carbon-Creative) and [demo](https://liuguangxuan1230.github.io/Carbon-Creative/). Multi-page studio website built with HTML/CSS/JavaScript and Tailwind CSS. Individual role is not confirmed; left blank. Do not reuse the demo's unverified agency/client/success metrics. The old branding campaign record is retained but hidden.
+- **Burnt Cones Website Revamp:** keep/update the existing record with its [source](https://github.com/liuguangxuan1230/BurntConesRevamp) and [demo](https://liuguangxuan1230.github.io/BurntConesRevamp/). Five-page gelato/coffee website; user-confirmed contribution/teammate credits retained. It also appeared at the end of the pasted removal list; the disclosed interpretation is keep/update it, since explicit updated links were supplied.
 - Public list: StickAR, LabRats, EchoWorks, Past Portfolio, Burnt Cones Website Revamp, Carbon Creative Website. Thirteen requested removals are display-hidden, not deleted; all 19 catalog entries remain available through the admin editor. Existing Firebase custom fields/records remain untouched.
 - Public README/HTML/JavaScript and all three HTTPS demos checked; HTTP 200 is reachability evidence, not proof every interaction works. Browser verification covered this portfolio, not full external-site workflows.
 - Screenshot approval received and implemented for the three existing JPGs in `imgs/Projects/` matching Burnt Cones, CarbonCreative and EchoWorks (roughly 16:9, cards/details). Included in `10-September-2026-add-approved-project-screenshots.zip`; both site variants resolve the shared images correctly, preserving custom Firebase image/cover URLs. Original screenshot bytes are unchanged. Past Portfolio still has a neutral preview; no portrait/APK/additional blog image or other artwork was added. Existing logo/blog image paths remain repaired after user relocation.
@@ -25,14 +42,14 @@ BurntConesRevamp and the EchoWorks update were approved in the conversation and 
 
 | Work | Evidence checked | Recommendation |
 | --- | --- | --- |
-| [BurntConesRevamp](https://github.com/Jinghua2128/BurntConesRevamp) | Public source includes a multi-page website and a design-rationale README. [Live demo](https://jinghua2128.github.io/BurntConesRevamp/) returned HTTP 200 with the Burnt Cones / Artisan Gelato & Coffee page title. | Strong candidate for a web/UI case study. Before adding: confirm your individual role, whether this was commissioned or a concept, completion date, and the description you want. Do not imply a client relationship based on the repository wording alone. |
-| [EchoWorks](https://github.com/Jinghua2128/EchoWorks) | README describes a browser-based feedback-learning platform with CARE/REAL scenarios, AR card scanning and Firebase. Its [Firebase demo](https://echoworks-e3b4d.web.app/) returned HTTP 200 with the Feedback Playbook title. | Already exists in the portfolio. Propose updating that existing entry with the current web demo and your confirmed contribution; do not create a duplicate or silently replace its existing Unity description. |
-| [LabStats](https://github.com/Jinghua2128/LabStats) | Public README documents the Firebase data structure for LabRats; repository contains Firebase hosting configuration and a public website folder. No working standalone GitHub Pages demo verified. | Consider a supporting link inside the existing LabRats case study, after you confirm the relationship and an appropriate demo. Not yet recommended as a standalone finished project. |
+| [BurntConesRevamp](https://github.com/liuguangxuan1230/BurntConesRevamp) | Public source includes a multi-page website and a design-rationale README. [Live demo](https://liuguangxuan1230.github.io/BurntConesRevamp/) returned HTTP 200 with the Burnt Cones / Artisan Gelato & Coffee page title. | Strong candidate for a web/UI case study. Before adding: confirm your individual role, whether this was commissioned or a concept, completion date, and the description you want. Do not imply a client relationship based on the repository wording alone. |
+| [EchoWorks](https://github.com/liuguangxuan1230/EchoWorks) | README describes a browser-based feedback-learning platform with CARE/REAL scenarios, AR card scanning and Firebase. Its [Firebase demo](https://echoworks-e3b4d.web.app/) returned HTTP 200 with the Feedback Playbook title. | Already exists in the portfolio. Propose updating that existing entry with the current web demo and your confirmed contribution; do not create a duplicate or silently replace its existing Unity description. |
+| [LabStats](https://github.com/liuguangxuan1230/LabStats) | Public README documents the Firebase data structure for LabRats; repository contains Firebase hosting configuration and a public website folder. No working standalone GitHub Pages demo verified. | Consider a supporting link inside the existing LabRats case study, after you confirm the relationship and an appropriate demo. Not yet recommended as a standalone finished project. |
 
-## Hold / do not add
+## Projects on hold in September 2026
 
-- [CourseCarry](https://github.com/Jinghua2128/CourseCarry): README explicitly identifies experimental alpha software and incomplete features. Excluded under the current finished-work brief.
-- [NP-FED](https://github.com/Jinghua2128/NP-FED): [live older portfolio](https://jinghua2128.github.io/NP-FED/) verified; probably redundant alongside the existing Personal Portfolio and Editorial Portfolio Experience.
+- [CourseCarry](https://github.com/liuguangxuan1230/CourseCarry): README explicitly identifies experimental alpha software and incomplete features. Excluded under the current finished-work brief.
+- [NP-FED](https://github.com/liuguangxuan1230/NP-FED): [live older portfolio](https://liuguangxuan1230.github.io/NP-FED/) verified; probably redundant alongside the existing Personal Portfolio and Editorial Portfolio Experience.
 - Dino-Nugget-Studio-V2: Unity source present, but no README or verified runnable release checked. Do not infer completion from repository size.
 - Carbon-Creative, StickAR, LabRats and other work already represented should not be duplicated. Forks, unrelated utilities, empty/minimal repositories and unverified prototypes are not publication candidates.
 

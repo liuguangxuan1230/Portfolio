@@ -64,15 +64,19 @@ $assetFiles = @(
     "imgs/Projects/CarbonCreative/CarbonCreative_HomePage.jpg",
     "imgs/Projects/EchoWorks/EchoWorks_HomePage.jpg",
     "imgs/Projects/EmpireAI-TeacherHub/empire-ai-teacher-hub.jpg",
+    "imgs/Projects/GriddingFactors/combat_minimal_1920x1080.png",
+    "imgs/Projects/PinDou/pindou-banner.png",
+    "imgs/Projects/StickAR/stickar-webapp.png",
+    "imgs/Projects/LabRats/labstats-preview.png",
+    "imgs/Projects/CourseCarry/coursecarry-dashboard.png",
+    "imgs/Projects/PastPortfolio/past-portfolio-preview.png",
     "imgs/Blogs/empire-ai/empire-code-reception.jpg",
     "imgs/Blogs/ai-mv/paper-cut-mv-cover.jpg",
     "imgs/Blogs/ai-vibeknowledge/vibe-knowledge-arrow-of-time.jpg"
 )
-$sideFiles = @("index.html", "about.html", "projects.html", "blog.html", "contact.html", "styles.css", "script.js", "home-projects.js", "projects-firebase.js", "blog-firebase.js", "firebase-config.js") |
-    ForEach-Object { "editorial-portfolio/$_" }
 $adminFiles = @("index.html", "admin.js", "editor-bootstrap.js", "projects.html", "blog.html") |
     ForEach-Object { "admin/$_" }
-$deploymentFiles = @($rootFiles) + @($assetFiles) + @($sideFiles) + @($adminFiles)
+$deploymentFiles = @($rootFiles) + @($assetFiles) + @($adminFiles)
 
 foreach ($relativePath in $deploymentFiles) {
     if (-not (Test-Path -LiteralPath (Join-Path $projectRoot $relativePath))) {
@@ -128,9 +132,6 @@ try {
     $entryNames = @($archive.Entries | ForEach-Object { $_.FullName.Replace("\", "/") })
     if ($entryNames -notcontains "index.html") {
         throw "Deployment archive does not contain index.html at its root."
-    }
-    if ($entryNames -notcontains "editorial-portfolio/index.html") {
-        throw "Deployment archive does not contain the editorial side site."
     }
 
     $privatePattern = '(?i)(^|/)(\.git|node_modules|deploy|\.qa|\.tmp|browser-profile|chrome-profile)(/|$)|(^|/)(\.env|firebase-debug\.log|Me_np\.jpg|HANDOFF\.md|AGENTS\.md)$|\.(zip|sha256)$'

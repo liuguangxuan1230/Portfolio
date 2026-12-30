@@ -24,9 +24,8 @@ Initial setup inventory: 2026-10-09 11:30 SGT; root Blog/allowlist reconciled on
 | `immersion.html` | Legacy 3D URL kept as a bridge page to ArtStation and Sketchfab; no longer in navigation. | Static bridge; no embedded viewer |
 | `admin/index.html`, `admin/admin.js` | Owner sign-in entry and client gate. | Paths and references inspected; rules are the real write boundary |
 | `admin/projects.html`, `admin/blog.html`, `admin/editor-bootstrap.js` | Inert editor templates, owner-gated bootstrap and shared script loading. | Editor pages use `<base href="../">`; auth was previously mock-tested only |
-| `editorial-portfolio/` | Separate five-page site; own styles/scripts and `home-projects.js`; shares root helpers/media. | Preserve variant and case-sensitive relative references |
 | `firebase-fallback.js` | Safe inert globals when browser config is absent. | Shared fallback, not a replacement Firebase configuration |
-| `firebase-config.js`, `editorial-portfolio/firebase-config.js` | Local browser configuration, intentionally ignored. | Byte-identical and ignored on 9 October; never copy contents into memory |
+| `firebase-config.js` | Local browser configuration, intentionally ignored. | Ignored by Git; never copy contents into memory |
 | `firebase-config.example.js` | Placeholder configuration template. | Not a working cloud project |
 | `firestore.rules`, `firebase.json` | Local Firestore rule source and CLI rules declaration. | JSON has no Hosting target; live state not rechecked today |
 | `storage.rules.example`, `FIREBASE-STORAGE-SETUP.md` | Storage setup guidance/example rules. | Not an applied cloud configuration |
@@ -61,7 +60,7 @@ Preserve spelling, case and bytes; this is the approved tracked-media subset, no
 
 - Preview: use the root-bound Python command above; live-configured pages can contact production even when served locally.
 - Build/deploy package: `node deploy/build-package.mjs` (or `npm run build`) → validates the 53-file allowlist and writes `dist/`; run from the repository root. In CI it requires the `FIREBASE_*` secrets; locally it falls back to the ignored `firebase-config.js`.
-- Syntax: `for file in ./*.js ./editorial-portfolio/*.js ./admin/*.js; do node --check "$file" || exit 1; done`.
+- Syntax: `for file in ./*.js ./admin/*.js; do node --check "$file" || exit 1; done`.
 - Whitespace: `git diff --check`. No committed `npm test` command exists; browser/live integration checks must be recorded separately.
 
 ## Existing context to preserve

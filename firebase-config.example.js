@@ -1,6 +1,5 @@
 // SETUP TEMPLATE ONLY: copy to firebase-config.js and replace the placeholders.
-// Copy the completed file to editorial-portfolio/firebase-config.js as well.
-// Both completed files are ignored by Git. Never use a service-account key here.
+// The completed file is ignored by Git. Never use a service-account key here.
 const firebaseConfig = {
     apiKey: "YOUR_FIREBASE_WEB_API_KEY",
     authDomain: "YOUR_FIREBASE_AUTH_DOMAIN",
