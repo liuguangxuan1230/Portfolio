@@ -69,6 +69,7 @@ $assetFiles = @(
     "imgs/Projects/StickAR/stickar-webapp.png",
     "imgs/Projects/LabRats/labstats-preview.png",
     "imgs/Projects/CourseCarry/coursecarry-dashboard.png",
+    "imgs/Projects/ZiCraft/zicraft.png",
     "imgs/Projects/PastPortfolio/past-portfolio-preview.png",
     "imgs/Blogs/empire-ai/empire-code-reception.jpg",
     "imgs/Blogs/ai-mv/paper-cut-mv-cover.jpg",

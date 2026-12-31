@@ -1,6 +1,6 @@
 # Public work review
 
-## Approved project order — 30 December 2026
+## Current project order — 31 December 2026
 
 1. [EchoWorks](https://github.com/liuguangxuan1230/EchoWorks) — web and AR training for workplace communication. Use the [Firebase demo](https://echoworks-e3b4d.web.app/) for the catalog and the existing Firestore record.
 2. Empire AI Teacher Hub — internal teaching tools. Use the public Python workspace screenshot to keep student and schedule data private.
@@ -8,12 +8,13 @@
 4. [PinDou](https://github.com/liuguangxuan1230/pindou) — browser-based 3D fuse-bead studio. Link to the repository.
 5. [StickAR](https://github.com/liuguangxuan1230/StickAR) — mobile AR sticky notes and a web dashboard.
 6. [LabRats](https://github.com/liuguangxuan1230/LabRats) & [LabStats](https://github.com/liuguangxuan1230/LabStats) — one VR science project with a [companion results dashboard](https://labrats-ee791.firebaseapp.com/).
-7. [CourseCarry](https://github.com/liuguangxuan1230/CourseCarry) — experimental Python utility. Keep the listing brief and off both homepages.
-8. [Burnt Cones Website Revamp](https://liuguangxuan1230.github.io/BurntConesRevamp/)
-9. [Carbon Creative Website](https://liuguangxuan1230.github.io/Carbon-Creative/)
-10. [Past Portfolio](https://liuguangxuan1230.github.io/NP-FED/)
+7. [CourseCarry](https://github.com/liuguangxuan1230/CourseCarry) — experimental Python utility. Keep the listing brief and off the homepage.
+8. [ZiCraft (字工坊)](https://liuguangxuan1230.github.io/ZiCraft/) — Chinese character building, handwriting, oral and spelling practice for Singapore families. [Source code](https://github.com/liuguangxuan1230/ZiCraft)
+9. [Burnt Cones Website Revamp](https://liuguangxuan1230.github.io/BurntConesRevamp/)
+10. [Carbon Creative Website](https://liuguangxuan1230.github.io/Carbon-Creative/)
+11. [Past Portfolio](https://liuguangxuan1230.github.io/NP-FED/)
 
-Home and About feature the first four projects. The editorial homepage features EchoWorks, Gridding Factors and PinDou. Use initials for PinDou, StickAR, LabRats & LabStats, CourseCarry and Past Portfolio.
+Home and About feature the first four projects. All eleven Projects entries have screenshots.
 
 ## Historical curation — 10 September 2026
 

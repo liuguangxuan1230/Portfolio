@@ -1,6 +1,10 @@
 # Deployment packages
 
-## Cloudflare Workers deployment via GitHub Actions — 22 October 2026
+## Current release
+
+Pushes to `main` build the Cloudflare Worker using `deploy/build-package.mjs`. The release list in `deploy/package-cloudbase.ps1` includes 49 files, with 11 project screenshots and a single generated Firebase configuration. Run `npm run build` before pushing. The build checks public catalog images against the release list.
+
+## Historical Cloudflare Workers deployment via GitHub Actions — 22 October 2026
 
 The owner chose **GitHub → Cloudflare (option B)** and confirmed the live project name `liuguangxuan-portfolio`. Dashboard inspection on 22 October corrected one assumption: it is a **Cloudflare Worker with static assets**, not a Pages project (the Workers & Pages URL is `/workers/services/view/liuguangxuan-portfolio/...`). The Worker keeps the custom domain `www.portfolio.liuguangxuan.com`.
 
@@ -10,7 +14,7 @@ The owner chose **GitHub → Cloudflare (option B)** and confirmed the live proj
 - Required repository secrets: `CLOUDFLARE_API_TOKEN` (Account → **Workers Scripts → Edit**; Pages permission alone is not enough), `CLOUDFLARE_ACCOUNT_ID` (`fb9e2989477bd90c3b9d99973d240a74`), and the `FIREBASE_*` values (`API_KEY`, `AUTH_DOMAIN`, `DATABASE_URL`, `PROJECT_ID`, `STORAGE_BUCKET`, `MESSAGING_SENDER_ID`, `APP_ID`, `ADMIN_EMAILS`, `ADMIN_UIDS`). Never commit them.
 - Status: **deployed successfully on 22 October 2026** (workflow run `39725445377`). Live verification: new journal UI, 6 posts + `AI` filter, `/admin/` routes, internship image, editorial variant, signed-out admin gate, no 404s. Local `dist` build **PASS** (52 files, 258 references, six anchors, env-based config generation) and `wrangler deploy --dry-run` **PASS**. An earlier run failed because the pipeline assumed Pages and used a wrong account ID; account and Worker correction are recorded in `../FAILURE_LOG.md`. `dist/` is ignored; never commit `firebase-config.js` or `dist/`.
 
-## Current Mac source work — 18 October 2026
+## Historical Mac source work — 18 October 2026
 
 The portfolio, admin routes and package allowlist are being updated locally. **Do not upload the September ZIP as the current site**: it predates the public/admin separation, case studies and current Blog. No replacement ZIP has been built or audited on this Mac, and nothing has been deployed. The **53-file** allowlist explicitly includes `firebase-fallback.js`, the five `admin/` runtime files, the root-only `blog-page.js` / `blog-page.css` presentation files and twelve approved media files (the internship reception photo was added on 22 October). The 22 October independent source audit passed all 50 files, 258 local HTML references and six cross-page anchors; it is not a ZIP or deployment test. Build a new, descriptively dated package only after the owner editor has been credential-tested and a full reference/private-file audit passes. The PowerShell recipe still requires a supported PowerShell runtime and has not been executed on this Mac.
 

@@ -1,8 +1,15 @@
 # Handoff
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
-## Current checkpoint — 30 December 2026
+## Current checkpoint — 31 December 2026
+
+- Added [ZiCraft (字工坊)](https://liuguangxuan1230.github.io/ZiCraft/) to Projects at `#project-zicraft`. The four Home and About features stay the same. The public catalog has 11 entries. No Firestore edits were needed.
+- Updated `project-catalog.js`, the Projects counts, script versions, release list, image checks and current guides. The 1920 by 1080 PNG at `imgs/Projects/ZiCraft/zicraft.png` shows a practice session on the live site.
+- The local build passed with 49 files, 9 HTML pages, 151 references and 8 cross-page links. All 19 distinct catalog destinations returned HTTP 200. Desktop, touch phone and fallback checks covered all 11 cards, images, detail panels and links. The phone preview prompted a shorter opening sentence.
+- Repeated the checks after shortening the summary. The full sentence fits at 390 pixels. A push to main deploys the Worker. Check [the ZiCraft entry](https://www.portfolio.liuguangxuan.com/projects.html#project-zicraft) for the correct image and both links after deployment. The 30 December release below was published as `fd06eaa`.
+
+## Historical checkpoint — 30 December 2026
 
 - Implemented the approved hub P0–P2 content plan on `main` at base `2980a7e`, added real visuals for all 5 remaining projects (`PinDou`, `StickAR`, `LabRats & LabStats`, `CourseCarry`, `Past Portfolio`), and deleted the secondary `editorial-portfolio/` directory per owner request.
 - All 10 public projects now have real images (zero letter monograms left): `EchoWorks`, `Empire AI Teacher Hub`, `Gridding Factors`, `PinDou` (`pindou-banner.png`), `StickAR` (`stickar-webapp.png`), `LabRats & LabStats` (`labstats-preview.png`), `CourseCarry` (`coursecarry-dashboard.png`, fake data), `Burnt Cones Website Revamp`, `Carbon Creative Website`, and `Past Portfolio` (`past-portfolio-preview.png`).

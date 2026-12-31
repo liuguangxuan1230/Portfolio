@@ -36,7 +36,7 @@ const assetFiles = block("assetFiles");
 const adminFiles = block("adminFiles").map((file) => `admin/${file}`);
 const files = [...rootFiles, ...assetFiles, ...adminFiles];
 
-if (files.length !== 48) fail(`expected 48 allowlisted files, found ${files.length}`);
+if (files.length !== 49) fail(`expected 49 allowlisted files, found ${files.length}`);
 if (new Set(files).size !== files.length) fail("duplicate entries in the deployment allowlist");
 
 const configRelPaths = ["firebase-config.js"];
@@ -108,9 +108,13 @@ if (!fs.existsSync(path.join(dist, "index.html"))) fail("dist/index.html missing
 // The project reel resolves #project-<id> at runtime from the public catalog.
 const catalog = {};
 runInNewContext(fs.readFileSync(path.join(dist, "project-catalog.js"), "utf8"), { window: catalog });
-const projectAnchors = new Set(catalog.PortfolioProjectCatalog
-  .filter(catalog.PortfolioProjectPolicy.isListed)
-  .map(project => `project-${project.id}`));
+const publicProjects = catalog.PortfolioProjectCatalog.filter(catalog.PortfolioProjectPolicy.isListed);
+const projectAnchors = new Set(publicProjects.map(project => `project-${project.id}`));
+for (const { imageUrl } of publicProjects) {
+  if (imageUrl?.startsWith("imgs/") && !assetFiles.includes(imageUrl)) {
+    fail(`project image missing from release list: ${imageUrl}`);
+  }
+}
 
 // Validate every local HTML reference and cross-page anchor inside dist.
 let documents = 0;

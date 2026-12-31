@@ -2,9 +2,9 @@
 
 The current repository is [liuguangxuan1230/Portfolio](https://github.com/liuguangxuan1230/Portfolio) on branch `main`.
 
-## Current setup — 30 December 2026
+## Current setup — 31 December 2026
 
-Use [README.md](README.md) for the current build, [PROJECT_MAP.md](PROJECT_MAP.md) for file locations and [WORK-RECOMMENDATIONS.md](WORK-RECOMMENDATIONS.md) for the ten approved public projects. The catalog retains 23 records. The release list has 54 files including 13 media files. Run `npm run build` to check the package locally. Pushing to `main` triggers a Cloudflare Worker deployment. Firebase hosts the project data, and `firebase.json` declares Firestore rules only.
+Use [README.md](README.md) for the current build, [PROJECT_MAP.md](PROJECT_MAP.md) for file locations and [WORK-RECOMMENDATIONS.md](WORK-RECOMMENDATIONS.md) for the eleven public projects. The catalog retains 24 records. The release list has 49 files including 19 media files. Run `npm run build` to check the package locally. Pushing to `main` triggers a Cloudflare Worker deployment. Firebase hosts the project data, and `firebase.json` declares Firestore rules only.
 
 ## Original transfer — 22 September 2026
 

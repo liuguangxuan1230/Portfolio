@@ -23,7 +23,7 @@ Open [the main site](http://127.0.0.1:8765/). A source preview needs no build. T
 
 ## Current functionality
 
-- [The project catalog](project-catalog.js) retains 23 records. Ten are public by default and 13 are hidden. Firestore can supplement the catalog.
+- [The project catalog](project-catalog.js) retains 24 records. Eleven are public by default and 13 are hidden. Firestore can supplement the catalog.
 - Public Projects and Blog are read-only apart from signed-in comment creation. Owner editing is on `/admin/`; editor markup mounts only after the configured owner UID is authenticated. Firestore rules, not client UI checks, enforce write access.
 - Main-site editors retain validation, preview, chips and admin-account-scoped recoverable drafts.
 - Home and About highlight EchoWorks, Empire AI Teacher Hub, Gridding Factors and PinDou.
@@ -40,7 +40,7 @@ Read [FIREBASE-STORAGE-SETUP.md](FIREBASE-STORAGE-SETUP.md) before configuring o
 
 The 4 October Mac preview passed responsive read-only checks on the root pages, public-editor gating and signed-out admin redirects. Firestore owner-only write rules were published on 2 October and checked in Rules Playground, but real-auth owner saves, non-owner write denial and comment creation have not been tested end to end. See the latest [HANDOFF.md](HANDOFF.md) checkpoint for current checks and outstanding privacy/schema work; historical local-double tests are not production evidence.
 
-Run `npm run build` to recreate and check `dist/` locally. [The build script](deploy/build-package.mjs) reads the [release list](deploy/package-cloudbase.ps1) of 48 files, including 18 media files. Those include ten project screenshots, six blog images and two logo files. The local build can use the ignored root `firebase-config.js`.
+Run `npm run build` to recreate and check `dist/` locally. [The build script](deploy/build-package.mjs) reads the [release list](deploy/package-cloudbase.ps1) of 49 files, including 19 media files. Those include eleven project screenshots, six blog images and two logo files. The local build can use the ignored root `firebase-config.js`.
 
 **A push to `main` triggers production deployment.** [GitHub Actions](.github/workflows/deploy-worker.yml) runs the build with Node 22 and injects the Firebase browser configuration from repository secrets. Wrangler publishes `dist/` to the Cloudflare Worker `liuguangxuan-portfolio` using [wrangler.jsonc](wrangler.jsonc). See [HANDOFF.md](HANDOFF.md) for the latest verification results.
 
