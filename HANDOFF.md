@@ -7,7 +7,8 @@ Last updated: 2026-12-31
 - Added [ZiCraft (字工坊)](https://liuguangxuan1230.github.io/ZiCraft/) to Projects at `#project-zicraft`. The four Home and About features stay the same. The public catalog has 11 entries. No Firestore edits were needed.
 - Updated `project-catalog.js`, the Projects counts, script versions, release list, image checks and current guides. The 1920 by 1080 PNG at `imgs/Projects/ZiCraft/zicraft.png` shows a practice session on the live site.
 - The local build passed with 49 files, 9 HTML pages, 151 references and 8 cross-page links. All 19 distinct catalog destinations returned HTTP 200. Desktop, touch phone and fallback checks covered all 11 cards, images, detail panels and links. The phone preview prompted a shorter opening sentence.
-- Repeated the checks after shortening the summary. The full sentence fits at 390 pixels. A push to main deploys the Worker. Check [the ZiCraft entry](https://www.portfolio.liuguangxuan.com/projects.html#project-zicraft) for the correct image and both links after deployment. The 30 December release below was published as `fd06eaa`.
+- [Worker deployment 52902748305](https://github.com/liuguangxuan1230/Portfolio/actions/runs/52902748305) published `35ca211`. The [live entry](https://www.portfolio.liuguangxuan.com/projects.html#project-zicraft) and all 11 projects passed the desktop and touch phone checks. The deployed PNG matches the original capture byte for byte. The shorter summary fits at 390 pixels. These checks used Chrome simulations and public, signed-out pages.
+- This release is complete. For the next catalog change, run `npm run build` and check the affected project link on desktop and mobile. The 30 December checkpoint below was published as `fd06eaa`.
 
 ## Historical checkpoint — 30 December 2026
 
