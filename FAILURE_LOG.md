@@ -5,6 +5,10 @@ Setup date: 2026-10-09. No project bug was investigated or fixed as part of work
 
 Only record meaningful failures and repeatable lessons. Do not treat a guess as a confirmed root cause. Keep entries short and point to actual evidence. Group repeated manifestations of the same bug instead of adding duplicates.
 
+## 31 December 2026 — Scrolling changed the selected project
+
+At 390 pixels, closing Details and pressing Right could scroll EchoWorks under the stationary mouse. A `pointerenter` event selected it again even though the URL pointed to the next project. The event trace showed unchanged mouse coordinates while the page scrolled. The reel now previews on pointer movement or a press. Local checks covered the original sequence, keyboard navigation, hover and touch.
+
 ## BUG-ANCHOR-20261007 — Async cards displace the initial case study
 
 - **Date / status:** 2026-10-07 — locally verified then; not rerun during the 9 October documentation handoff.

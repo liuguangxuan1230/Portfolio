@@ -174,7 +174,10 @@
             button.innerHTML = project.image
                 ? `<span class="rail-thumb"><img src="${escape(project.image)}" alt="" loading="lazy" /></span><span class="rail-title">${escape(project.title)}</span>`
                 : `<span class="rail-thumb is-monogram">${escape(project.monogram)}</span><span class="rail-title">${escape(project.title)}</span>`;
-            button.addEventListener("pointerenter", () => { if (!dragging) select(index, { scroll: false }); });
+            // Keyboard scrolling can bring a card under a stationary pointer.
+            const preview = () => { if (!dragging) select(index, { scroll: false }); };
+            button.addEventListener("pointermove", preview);
+            button.addEventListener("pointerdown", preview);
             button.addEventListener("focus", () => select(index, { scroll: false }));
             button.addEventListener("click", () => { if (!dragging) select(index, { scroll: true, force: true, updateHash: true }); });
             button.addEventListener("keydown", (event) => {
